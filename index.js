@@ -1,21 +1,56 @@
-//get the current year and displaying it in the footer
-var currentYear = new Date().getFullYear(); 
-document.getElementById("current-year").innerHTML = currentYear;
+(() => {
+    "use strict";
 
-//Trigger google search into search bar
-const searchForm = document.querySelector('.search-form');
+    // Update the copyright year without requiring a page-specific script.
+    const yearElement = document.getElementById("current-year");
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
 
-searchForm.addEventListener('submit', (event) => {
-  // Prevent the default form submission behavior (which would reload the page)
-  event.preventDefault();
+    // Native responsive navigation.
+    const navToggle = document.querySelector(".navbar-toggler");
+    const navCollapse = navToggle
+        ? document.getElementById(navToggle.getAttribute("aria-controls") || "navbarCollapse")
+        : null;
 
-  const searchInput = document.querySelector('.search-input');
-  const searchTerm = searchInput.value;
+    if (navToggle && navCollapse) {
+        const navBar = navToggle.closest(".navbar");
+        const mobileMenuQuery = window.matchMedia("(max-width: 991.98px)");
+        const setMenuOpen = (isOpen) => {
+            navCollapse.classList.toggle("is-open", isOpen);
+            navToggle.setAttribute("aria-expanded", String(isOpen));
 
-  // Construct the Google search URL
-  const googleSearchURL = `https://www.google.com/search?q=${encodeURIComponent(searchTerm)}`;
+            // Keep the expanded fixed header from covering the banner content.
+            if (mobileMenuQuery.matches && navBar) {
+                document.body.style.paddingTop = isOpen ? `${navBar.offsetHeight}px` : "";
+            }
+        };
 
-  // Open the Google search results in a new tab/window
-  window.open(googleSearchURL, '_blank');
-});
+        navToggle.addEventListener("click", () => {
+            setMenuOpen(navToggle.getAttribute("aria-expanded") !== "true");
+        });
 
+        navCollapse.querySelectorAll("a[href]").forEach((link) => {
+            link.addEventListener("click", () => setMenuOpen(false));
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") setMenuOpen(false);
+        });
+
+        document.addEventListener("pointerdown", (event) => {
+            if (navToggle.getAttribute("aria-expanded") === "true" &&
+                !navCollapse.contains(event.target) && !navToggle.contains(event.target)) {
+                setMenuOpen(false);
+            }
+        });
+
+        const desktopBreakpoint = window.matchMedia("(min-width: 992px)");
+        desktopBreakpoint.addEventListener("change", (event) => {
+            if (event.matches) {
+                setMenuOpen(false);
+                document.body.style.paddingTop = "";
+            }
+        });
+    }
+})();

@@ -7,11 +7,12 @@
         <meta name="keywords" content="nota, Pembantu Kesihatan Awam, nota pka, public health assistants, Nota sihat, nota-sihat">
         <meta name="author" content="Denven Dosip">
         <title>Penyakit Bawaan Vektor</title>
-
-        <!-- bootstrap -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-        <!-- custom styling -->
-        <link href="../../style.css" rel="stylesheet">
+        <!-- Nota Sihat modular styles -->
+        <script src="../../js/dark-mode.js"></script>
+        <link href="../../css/main.css" rel="stylesheet">
+        <link href="../../css/header.css" rel="stylesheet">
+        <link href="../../css/table.css" rel="stylesheet">
+        <link href="../../css/footer.css" rel="stylesheet">
         <!-- favIcon -->
         <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
@@ -25,13 +26,13 @@
     <body>
         
         <header>
-            <nav class="navbar navbar-expand-md fixed-top">
+            <nav class="navbar">
                 <div class="container-fluid">
                     <a class="navbar-brand fw-bolder text-warning" href="../../index.html">NOTA SIHAT</a>
-                    <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <button class="navbar-toggler" type="button" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
-                    <div class="navbar-collapse collapse" id="navbarCollapse">
+                    <div class="navbar-collapse" id="navbarCollapse">
                         <ul class="navbar-nav me-auto mb-2 mb-md-0">
                             <li class="nav-item">
                                 <a class="nav-link" aria-current="page" href="../../index.html">Laman Utama</a>
@@ -43,10 +44,21 @@
                                 <a class="nav-link" aria-disabled="true">Laporkan Kesilapan</a>
                             </li>
                         </ul>
-                        <form class="search-form d-flex" role="search" action="https://www.google.com/search" method="GET">
-                            <input class="search-input form-control me-2" type="text" placeholder="Cari di Google" aria-label="Search">
-                            <button class="btn btn-outline-success" type="submit">Cari</button>
-                        </form>
+                        
+                        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Aktifkan mod gelap" aria-pressed="false" title="Tukar kepada mod gelap">
+                            <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                            <span class="theme-toggle-text">Mod gelap</span>
+                        </button>
+                        <div class="site-search-wrap">
+                            <form class="site-search" id="site-search-form" role="search" autocomplete="off">
+                                <label class="visually-hidden" for="site-search-input">Cari nota kesihatan</label>
+                                <input class="form-control search-input" id="site-search-input" type="search" placeholder="Cari nota kesihatan..." aria-label="Cari nota kesihatan" aria-controls="site-search-results" aria-expanded="false">
+                                <button class="btn search-submit" type="submit">Cari</button>
+                            </form>
+                            <div class="search-results" id="site-search-results" role="region" aria-label="Keputusan carian" aria-live="polite" hidden></div>
+                        </div>
+
+                        
                     </div>
                 </div>
             </nav>
@@ -67,7 +79,7 @@
                         <div class="col">
                             <a class="no-line-link" href="./demam-denggi/demam-denggi.html">
                                 <div class="card shadow-sm">
-                                    <img src="../../assets/images/kawalan-vektor/demam-denggi.jpg" alt="" height="225px" width="100%">
+                                    <img src="../../assets/images/kawalan-vektor/demam-denggi.webp" alt="" height="225px" width="100%" loading="eager" fetchpriority="high" decoding="async">
                                     <div class="card-body">
                                         <p class="card-text">Demam Denggi</p>
                                     </div>
@@ -78,7 +90,7 @@
                         <div class="col">
                             <a class="no-line-link" href="./penyakit-malaria/penyakit-malaria.html">
                                 <div class="card shadow-sm">
-                                    <img src="../../assets/images/kawalan-vektor/penyakit-malaria.jpg" alt="" height="225px" width="100%">
+                                    <img src="../../assets/images/kawalan-vektor/penyakit-malaria.webp" alt="" height="225px" width="100%" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <p class="card-text">Penyakit Malaria</p>
                                     </div>
@@ -89,7 +101,7 @@
                         <div class="col">
                             <a class="no-line-link" href="./Filariasis/filariasis.html">
                                 <div class="card shadow-sm">
-                                    <img src="../../assets/images/kawalan-vektor/filariasis.jpg" alt="" height="225px" width="100%">
+                                    <img src="../../assets/images/kawalan-vektor/filariasis.webp" alt="" height="225px" width="100%" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <p class="card-text">Filariasis</p>
                                     </div>
@@ -100,7 +112,7 @@
                         <div class="col">
                             <a class="no-line-link" href="">
                                 <div class="card shadow-sm">
-                                    <img src="../../assets/images/kawalan-vektor/chikungunya.jpg" alt="" height="225px" width="100%">
+                                    <img src="../../assets/images/kawalan-vektor/chikungunya.webp" alt="" height="225px" width="100%" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <p class="card-text">Chikungunya</p>
                                     </div>
@@ -111,7 +123,7 @@
                         <div class="col">
                             <a class="no-line-link" href="">
                                 <div class="card shadow-sm">
-                                    <img src="../../assets/images/kawalan-vektor/zika.jpg" alt="" height="225px" width="100%">
+                                    <img src="../../assets/images/kawalan-vektor/zika.webp" alt="" height="225px" width="100%" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <p class="card-text">Penyakit Zika</p>
                                     </div>
@@ -122,7 +134,7 @@
                        <div class="col">
                             <a class="no-line-link" href="">
                                 <div class="card shadow-sm">
-                                    <img src="../../assets/images/kawalan-vektor/japanese-encephalitis.jpg" alt="" height="225px" width="100%">
+                                    <img src="../../assets/images/kawalan-vektor/japanese-encephalitis.webp" alt="" height="225px" width="100%" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <p class="card-text">Japanese Encephalitis</p>
                                     </div>
@@ -133,7 +145,7 @@
                         <div class="col">
                             <a class="no-line-link" href="">
                                 <div class="card shadow-sm">
-                                    <img src="../../assets/images/kawalan-vektor/demam-kuning.jpg" alt="" height="225px" width="100%">
+                                    <img src="../../assets/images/kawalan-vektor/demam-kuning.webp" alt="" height="225px" width="100%" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <p class="card-text">Demam Kuning</p>
                                     </div>
@@ -144,7 +156,7 @@
                         <div class="col">
                             <a class="no-line-link" href="">
                                 <div class="card shadow-sm">
-                                    <img src="../../assets/images/kawalan-vektor/tifus-belukar.jpg" alt="" height="225px" width="100%">
+                                    <img src="../../assets/images/kawalan-vektor/tifus-belukar.webp" alt="" height="225px" width="100%" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <p class="card-text">Tifus Belukar</p>
                                     </div>
@@ -155,7 +167,7 @@
                         <div class="col">
                             <a class="no-line-link" href="">
                                 <div class="card shadow-sm">
-                                    <img src="../../assets/images/kawalan-vektor/tifus-murin.jpg" alt="" height="225px" width="100%">
+                                    <img src="../../assets/images/kawalan-vektor/tifus-murin.webp" alt="" height="225px" width="100%" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <p class="card-text">Tifus Murin</p>
                                     </div>
@@ -166,7 +178,7 @@
                         <div class="col">
                             <a class="no-line-link" href="">
                                 <div class="card shadow-sm">
-                                    <img src="../../assets/images/kawalan-vektor/hawar.jpg" alt="" height="225px" width="100%">
+                                    <img src="../../assets/images/kawalan-vektor/hawar.webp" alt="" height="225px" width="100%" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <p class="card-text">Hawar</p>
                                     </div>
@@ -178,15 +190,13 @@
             </div>
         </main>
 
-        <hr>
-
         <footer class="container py-5">
-            <div class="footer">
+            <div class="footer footer-with-disclaimer">
                 <div>
                     <h5>Nota Sihat</h5>
                     <small class="d-block mb-3 text-body-secondary">© 2024 – <span id="current-year"></span></small>
                 </div>
-                <div class="col-md-3">
+                <div class="footer-disclaimer">
                     <h5>Penafian (Disclaimer)</h5>
                     <ul class="list-unstyled text-small">
                         <li>Nota Sihat (nota-sihat.com) adalah laman web pendidikan persendirian dan bukan laman web 
@@ -209,7 +219,8 @@
             </div>
         </footer>
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script src="../../index.js"></script>
+
+        <script src="../../js/search.js"></script>
     </body>
 </html>

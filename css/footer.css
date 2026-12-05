@@ -1,0 +1,86 @@
+/* ======================================================================
+   NOTA SIHAT — FOOTER STYLES
+   ====================================================================== */
+
+footer.container {
+    width: 100% !important;
+    max-width: none !important;
+    flex: 0 0 auto;
+    margin: 0 !important;
+    padding: 3rem max(1rem, calc((100% - 1220px) / 2)) 1.5rem !important;
+    border-top: 0;
+    background: linear-gradient(115deg, var(--footer-start), var(--footer-end));
+    color: #d7e6e9;
+}
+
+.footer {
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(280px, 2fr) minmax(180px, 1fr);
+    align-items: start;
+    gap: 2.5rem;
+}
+
+.footer-with-disclaimer {
+    grid-template-columns: minmax(150px, 0.85fr) minmax(0, 4fr) minmax(160px, 0.9fr);
+}
+
+.footer-disclaimer {
+    min-width: 0;
+    width: auto;
+}
+
+.footer h5 {
+    margin-bottom: 0.85rem;
+    color: #f3fbfa;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.footer li,
+.footer small {
+    color: #c5d8dc;
+    font-size: 0.9rem;
+    line-height: 1.75;
+}
+
+.footer a.link-secondary {
+    color: #aee9dd;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.footer a.link-secondary:hover,
+.footer a.link-secondary:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+footer .text-body-secondary {
+    color: #b7cbd2 !important;
+}
+
+footer hr {
+    border-color: #dce6eb;
+    opacity: 1;
+}
+
+footer .text-small {
+    margin-bottom: 0;
+    color: #a9c0c7;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 767.98px) {
+    .footer {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+    }
+
+    footer.container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 2.5rem 1rem 1.25rem !important;
+    }
+}

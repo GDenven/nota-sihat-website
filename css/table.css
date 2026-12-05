@@ -1,12 +1,89 @@
-table {
-      width: 100%;
-      border-collapse: collapse;
+/* ======================================================================
+   NOTA SIHAT — TABLE STYLES
+   Modern, readable tables with responsive horizontal scrolling.
+   ====================================================================== */
+
+main table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 1.5rem 0 2rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 16px;
+    background: var(--surface-card);
+    color: var(--main-text);
+    box-shadow: var(--card-shadow);
+    -webkit-overflow-scrolling: touch;
+}
+
+main table thead {
+    background: linear-gradient(120deg, var(--table-head-start), var(--table-head-end));
+}
+
+main table th,
+main table td {
+    min-width: 130px;
+    padding: 0.9rem 1rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: middle;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+main table th {
+    background: linear-gradient(120deg, var(--table-head-start), var(--table-head-end));
+    color: var(--table-head-text);
+    font-size: 0.92rem;
+    font-weight: 750;
+    letter-spacing: 0.01em;
+}
+
+main table td {
+    background: var(--surface-card);
+    color: var(--main-text);
+    font-size: 0.92rem;
+}
+
+main table tbody tr:nth-child(even) td {
+    background: var(--table-row-alt);
+}
+
+main table tbody tr:hover td {
+    background: var(--table-row-hover);
+}
+
+main table tr:last-child td {
+    border-bottom: 0;
+}
+
+main table th:last-child,
+main table td:last-child {
+    border-right: 0;
+}
+
+main table caption {
+    padding: 0.75rem 0.25rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    text-align: left;
+}
+
+@media (max-width: 575.98px) {
+    main table {
+        font-size: 0.84rem;
+        border-radius: 12px;
     }
-    th, td {
-      border: 1px solid #dddddd;
-      text-align: left;
-      padding: 8px;
+
+    main table th,
+    main table td {
+        min-width: 120px;
+        padding: 0.65rem 0.7rem;
+        font-size: 0.84rem;
     }
-    th {
-      background-color: #f2f2f2;
-    }
+}
